@@ -572,7 +572,9 @@ func paneBox(content string, w, h int, focused bool) string {
 	if focused {
 		st = styles.FocusBorder
 	}
-	return st.Width(w - 2).Height(h - 2).Render(content)
+	// ponytail: MaxWidth/MaxHeight hard-clamp so over-long content (e.g. a long
+	// commit tree) can't grow the box and scroll sibling panes off-screen.
+	return st.Width(w - 2).Height(h - 2).MaxWidth(w).MaxHeight(h).Render(content)
 }
 
 func (a App) View() string {

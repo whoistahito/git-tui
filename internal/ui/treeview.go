@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/charmbracelet/x/ansi"
+
 	"github.com/tahaamirhosseini/git-tui/internal/git"
 	"github.com/tahaamirhosseini/git-tui/internal/ui/styles"
 )
@@ -79,11 +81,13 @@ func (t *treeView) view(w, h int, focused bool) string {
 		}
 		if focused && i == t.cursor {
 			line := fmt.Sprintf("› %s● %s%s %s", indent, hash, refs, c.Subject)
-			b.WriteString(styles.Selected.Render(line) + "\n")
+			b.WriteString(styles.Selected.Render(ansi.Truncate(line, w, "…")) + "\n")
 			continue
 		}
 		line := fmt.Sprintf("  %s● %s%s %s", indent, styles.Dim.Render(hash), styles.Header.Render(refs), c.Subject)
-		b.WriteString(line + "\n")
+		// ponytail: truncate to one line per commit so long subjects/refs can't
+		// wrap and push the tree past its box (which scrolls other panes off-screen).
+		b.WriteString(ansi.Truncate(line, w, "…") + "\n")
 	}
 	return b.String()
 }
