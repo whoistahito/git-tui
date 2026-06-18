@@ -1,3 +1,4 @@
 /git-tui
 /dist/
 *.test
+session.txt
