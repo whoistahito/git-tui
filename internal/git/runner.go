@@ -12,6 +12,9 @@ import (
 type Repo struct {
 	Dir string
 	Env []string // extra env appended to os.Environ() by callers that need it
+	// SelfExe overrides the git-tui executable used as git's editor during
+	// interactive rebase. Empty means use os.Executable() (the running binary).
+	SelfExe string
 }
 
 func New(dir string) *Repo { return &Repo{Dir: dir} }
